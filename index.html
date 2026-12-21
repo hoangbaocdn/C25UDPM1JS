@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn thi thực hành JavaScript – Khoa CNTT</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f4f6fb;color:#1f2937;line-height:1.55}
+.hero{background:linear-gradient(120deg,#0a2a66,#1565c0,#1e88e5);color:#fff;padding:44px 20px;text-align:center}
+.hero h1{font-size:28px;font-weight:800}
+.hero p{opacity:.92;margin-top:8px;font-size:15px}
+.hero .mon{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:7px 18px;border-radius:30px;font-size:14px}
+.wrap{max-width:1000px;margin:0 auto;padding:26px 18px 60px}
+.sec-title{font-size:20px;font-weight:800;color:#0d47a1;margin:26px 0 14px;display:flex;align-items:center;gap:10px}
+.sec-title::before{content:"";width:5px;height:22px;background:#1565c0;border-radius:3px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #e3e9f2;border-radius:14px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.05);transition:.16s;display:block;text-decoration:none;color:inherit}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(13,71,161,.16)}
+.card .ic{font-size:30px}
+.card h3{font-size:16px;color:#0d47a1;margin:8px 0 5px}
+.card p{font-size:13.5px;color:#5b6678}
+.card .tag{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;padding:3px 11px;border-radius:12px}
+.t1{background:#e3f2fd;color:#1565c0}.t2{background:#f3e5f5;color:#6a1b9a}.t3{background:#e0f2f1;color:#00695c}
+.big{grid-column:1/-1;background:linear-gradient(120deg,#1565c0,#1e88e5);color:#fff}
+.big h3,.big p{color:#fff}
+.big:hover{box-shadow:0 12px 26px rgba(13,71,161,.3)}
+.foot{text-align:center;color:#94a3b8;font-size:13px;margin-top:36px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>💻 ÔN THI THỰC HÀNH JAVASCRIPT</h1>
+  <p>Xây dựng ứng dụng với JavaScript · jQuery · React</p>
+  <div class="mon">Khoa Công nghệ Thông tin – Trường Cao đẳng Nghề TP. Hồ Chí Minh</div>
+</div>
+
+<div class="wrap">
+
+  <!-- Lý thuyết + hướng dẫn -->
+  <div class="sec-title">Bắt đầu tại đây</div>
+  <div class="cards">
+    <a class="card big" href="lythuyet.html">
+      <div class="ic">📘</div>
+      <h3>Lý thuyết ôn trọng tâm</h3>
+      <p>Tổng hợp JavaScript thuần, jQuery, React Hooks theo đúng 3 yêu cầu của đề thi + checklist &amp; lỗi thường gặp.</p>
+    </a>
+    <a class="card" href="huongdan.html">
+      <div class="ic">⚙️</div>
+      <h3>Hướng dẫn cài thư viện</h3>
+      <p>Cách dùng jQuery &amp; React qua CDN (như lúc học) và cách tải về cài offline khi không có mạng.</p>
+      <span class="tag t1">Chuẩn bị</span>
+    </a>
+  </div>
+
+  <!-- 6 đề ôn -->
+  <div class="sec-title">6 đề ôn luyện tập</div>
+  <div class="cards">
+    <a class="card" href="de/on1a.html"><div class="ic">💵</div>
+      <h3>Đề ôn 1A – Thu chi Câu lạc bộ</h3>
+      <p>Thêm khoản thu/chi, lọc &amp; thống kê, ghi chú ngân sách.</p><span class="tag t1">Dạng 1 · Chi tiêu</span></a>
+    <a class="card" href="de/on1b.html"><div class="ic">🏦</div>
+      <h3>Đề ôn 1B – Sổ quỹ lớp</h3>
+      <p>Ghi thu/chi quỹ lớp, tính số dư, hạn mức.</p><span class="tag t1">Dạng 1 · Chi tiêu</span></a>
+    <a class="card" href="de/on2a.html"><div class="ic">🖥️</div>
+      <h3>Đề ôn 2A – Mượn thiết bị Lab</h3>
+      <p>Đăng ký mượn, trạng thái mượn/trả/quá hạn, giới hạn.</p><span class="tag t2">Dạng 2 · Mượn/Trả</span></a>
+    <a class="card" href="de/on2b.html"><div class="ic">🚲</div>
+      <h3>Đề ôn 2B – Thuê xe đạp</h3>
+      <p>Đăng ký thuê, trạng thái, giới hạn số xe.</p><span class="tag t2">Dạng 2 · Mượn/Trả</span></a>
+    <a class="card" href="de/on3a.html"><div class="ic">🎉</div>
+      <h3>Đề ôn 3A – Hoạt động ngoại khóa</h3>
+      <p>Đăng ký hoạt động, lọc theo đợt, tổng kết.</p><span class="tag t3">Dạng 3 · Đăng ký</span></a>
+    <a class="card" href="de/on3b.html"><div class="ic">📋</div>
+      <h3>Đề ôn 3B – Đăng ký ca trực</h3>
+      <p>Đăng ký ca, lọc theo buổi, tổng kết số ca.</p><span class="tag t3">Dạng 3 · Đăng ký</span></a>
+  </div>
+
+  <div class="foot">
+    Mỗi đề: tải file khung về viết JavaScript · bấm <b>Xem lời giải</b> để đối chiếu · bấm <b>Chạy lời giải mẫu</b> để xem kết quả.<br>
+    © 2026 Khoa Công nghệ Thông tin – Trường Cao đẳng Nghề TP. Hồ Chí Minh
+  </div>
+</div>
+</body>
+</html>

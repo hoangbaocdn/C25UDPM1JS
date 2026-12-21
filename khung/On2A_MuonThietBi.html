@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đề ôn – Quản Lý Mượn Thiết Bị Phòng Lab</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.4/babel.min.js"></script>
+</head>
+<body class="theme-blue">
+<div class="app">
+  <div class="hd"><h1>🖥️ QUẢN LÝ MƯỢN THIẾT BỊ PHÒNG LAB</h1><p>Đề thi thực hành – JavaScript, jQuery, React</p></div>
+
+  <!-- ===== YÊU CẦU 1: JavaScript thuần ===== -->
+  <div class="sec">
+    <h2>1. Đăng ký mượn sách (JavaScript)</h2>
+    <div class="row"><span class="lb">Tên sách:</span><input id="tenSach" placeholder="VD: Lập trình JavaScript"></div>
+    <div class="row"><span class="lb">Người mượn:</span><input id="nguoiMuon" placeholder="VD: Nguyễn Văn A"></div>
+    <div class="row"><span class="lb">Số ngày mượn:</span><input id="soNgay" type="number" placeholder="1 - 30">
+      <button class="btn g" id="btnMuon">+ Mượn</button></div>
+    <div id="tb1" class="note" style="background:#fff8e1;border:1px dashed #f0c040;color:#7a5c00"></div>
+  </div>
+
+  <!-- ===== YÊU CẦU 2: jQuery ===== -->
+  <div class="sec">
+    <h2>2. Danh sách &amp; trạng thái (jQuery)</h2>
+    <div class="row">
+      <button class="btn b" id="locTatCa">Tất cả</button>
+      <button class="btn o" id="locMuon">Đang mượn</button>
+      <button class="btn g" id="locTra">Đã trả</button>
+      <button class="btn r" id="locQuaHan">Quá hạn</button>
+      <input id="timKiem" placeholder="🔍 Tìm theo tên sách..." style="max-width:170px">
+    </div>
+    <table id="bang">
+      <thead><tr><th>Tên sách</th><th>Người mượn</th><th>Hạn trả</th><th>Trạng thái</th><th>Trả</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="sum">
+      <div class="card"><div class="t">Đang mượn</div><div class="v" id="soMuon" style="color:#ef6c00">0</div></div>
+      <div class="card"><div class="t">Quá hạn</div><div class="v" id="soQuaHan" style="color:#c62828">0</div></div>
+      <div class="card"><div class="t">Đã trả</div><div class="v" id="soTra" style="color:#2e7d32">0</div></div>
+    </div>
+  </div>
+
+  <!-- ===== YÊU CẦU 3: React ===== -->
+  <div class="sec">
+    <h2>3. Giới hạn mượn (React)</h2>
+    <div id="reactRoot"></div>
+  </div>
+</div>
+
+<!-- =================================================================== -->
+<!--   SINH VIÊN VIẾT CODE JAVASCRIPT TẠI ĐÂY                             -->
+<!-- =================================================================== -->
+<script>
+// Mảng lưu sách mượn: mỗi phần tử { tenSach, nguoiMuon, soNgay, hanTra (Date), daTra (boolean) }
+let danhSach = [];
+
+// ----- YÊU CẦU 1: Đăng ký mượn sách bằng JavaScript -----
+// Gợi ý: lấy #tenSach, #nguoiMuon, #soNgay; kiểm tra hợp lệ (không rỗng, số ngày 1-30);
+// tính hạn trả = hôm nay + số ngày; nếu > 14 ngày thì alert; thêm vào mảng; gọi hienThiBang().
+
+
+
+
+// ----- YÊU CẦU 2: Danh sách, trạng thái bằng jQuery -----
+// Gợi ý: viết hàm hienThiBang(); lọc theo Đang mượn/Đã trả/Quá hạn + tìm theo tên sách;
+// nút "Trả" đổi daTra = true; đếm số Đang mượn/Quá hạn/Đã trả.
+// (Quá hạn = chưa trả VÀ hạn trả < hôm nay)
+
+
+
+
+</script>
+
+<script type="text/babel">
+// ----- YÊU CẦU 3: Giới hạn mượn bằng React -----
+// Gợi ý: Function Component tên theo họ tên; useState cho số sách tối đa;
+// useEffect cập nhật document.title; tính số đang mượn và số còn được mượn.
+const { useState, useEffect } = React;
+
+function TranHoang() {
+  // viết code tại đây
+  return null;
+}
+ReactDOM.createRoot(document.getElementById('reactRoot')).render(<TranHoang />);
+</script>
+</body>
+</html>

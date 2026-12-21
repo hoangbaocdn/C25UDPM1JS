@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lý thuyết ôn tập – Thi thực hành JavaScript</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;color:#1f2937;background:#f4f6fb;line-height:1.6;padding:0 0 60px}
+.hero{background:linear-gradient(120deg,#1565c0,#1e88e5);color:#fff;padding:30px 22px;text-align:center}
+.hero h1{font-size:24px;font-weight:800}.hero p{opacity:.92;margin-top:6px;font-size:14px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.toc{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:16px 20px;margin:20px auto;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.toc h3{color:#1565c0;font-size:15px;margin-bottom:8px}
+.toc a{display:block;color:#1e6fe0;text-decoration:none;font-size:14px;padding:3px 0}
+.toc a:hover{text-decoration:underline}
+section{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:22px;margin:18px auto;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+h2{color:#0d47a1;font-size:20px;margin-bottom:6px;padding-bottom:8px;border-bottom:2px solid #e3f2fd}
+h3{color:#1565c0;font-size:16px;margin:16px 0 8px}
+p{margin:8px 0;font-size:14.5px}
+ul{margin:8px 0 8px 22px}li{margin:4px 0;font-size:14.5px}
+pre{background:#1e1e2e;color:#e4e4e7;border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13px;margin:10px 0;line-height:1.5}
+code{font-family:Consolas,'Courier New',monospace}
+.inline{background:#eef2f7;color:#c0392b;padding:1px 6px;border-radius:5px;font-size:13px;font-family:Consolas,monospace}
+.tip{background:#e8f5e9;border-left:4px solid #2e7d32;border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
+.warn{background:#fff8e1;border-left:4px solid #f0a500;border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
+.key{background:#e3f2fd;border-left:4px solid #1565c0;border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
+.badge{display:inline-block;background:#1565c0;color:#fff;font-size:11px;font-weight:700;padding:2px 10px;border-radius:12px;margin-left:6px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+th,td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left}th{background:#f1f6fc;color:#1565c0}
+.foot{text-align:center;color:#94a3b8;font-size:13px;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>📘 LÝ THUYẾT ÔN TẬP THI THỰC HÀNH</h1>
+  <p>Môn: Xây dựng ứng dụng với JavaScript — Trọng tâm: JavaScript · jQuery · React</p>
+</div>
+
+<div class="wrap">
+  <div class="toc">
+    <h3>📑 Nội dung</h3>
+    <a href="#cautruc">0. Cấu trúc đề thi &amp; cách làm bài</a>
+    <a href="#js">1. JavaScript thuần — Yêu cầu 1</a>
+    <a href="#jquery">2. jQuery — Yêu cầu 2</a>
+    <a href="#react">3. React &amp; Hooks — Yêu cầu 3</a>
+    <a href="#checklist">4. Checklist &amp; lỗi thường gặp</a>
+  </div>
+
+  <!-- ===== 0 ===== -->
+  <section id="cautruc">
+    <h2>0. Cấu trúc đề thi &amp; cách làm bài</h2>
+    <p>Mỗi đề gồm <b>một trang web</b> đã có sẵn khung HTML/CSS. Thí sinh <b>chỉ viết JavaScript</b> để hoàn thành 3 yêu cầu:</p>
+    <table>
+      <tr><th>Yêu cầu</th><th>Công nghệ</th><th>Nội dung điển hình</th></tr>
+      <tr><td><b>Yêu cầu 1</b></td><td>JavaScript thuần</td><td>Nhập liệu, kiểm tra hợp lệ, thêm vào mảng, cảnh báo (alert)</td></tr>
+      <tr><td><b>Yêu cầu 2</b></td><td>jQuery</td><td>Hiển thị bảng, lọc, tìm kiếm, xóa/sửa dòng, tính tổng</td></tr>
+      <tr><td><b>Yêu cầu 3</b></td><td>React (Hooks)</td><td>Component + useState + useEffect (đổi tiêu đề tab)</td></tr>
+    </table>
+    <div class="tip">💡 <b>Cách làm:</b> mở file <span class="inline">.html</span> của đề, đọc kỹ các <span class="inline">id</span> đã cho sẵn (ô nhập, nút, bảng), rồi viết code vào đúng vùng ghi chú <span class="inline">// SV viết tại đây</span>. Mở bằng trình duyệt để chạy thử.</div>
+    <div class="warn">⚠️ <b>Đặt tên file nộp:</b> nén kết quả trong 1 file, đặt theo cú pháp <span class="inline">[Họ và tên] - [Mã số]</span>. Component React đặt theo họ tên viết liền không dấu, hoa chữ đầu (VD: <span class="inline">TranHoang</span>).</div>
+  </section>
+
+  <!-- ===== 1 JS ===== -->
+  <section id="js">
+    <h2>1. JavaScript thuần <span class="badge">Yêu cầu 1</span></h2>
+
+    <h3>1.1. Lấy phần tử &amp; giá trị</h3>
+<pre><code>// Lấy phần tử theo id
+const o = document.getElementById("ten");
+const ten = o.value.trim();          // chuỗi, bỏ khoảng trắng 2 đầu
+const tien = parseFloat(document.getElementById("tien").value); // số thực
+const soNgay = parseInt(document.getElementById("soNgay").value); // số nguyên
+const loai = document.getElementById("loai").value; // giá trị &lt;select&gt;</code></pre>
+
+    <h3>1.2. Xử lý sự kiện nhấn nút</h3>
+<pre><code>document.getElementById("btnThem").addEventListener("click", function () {
+    // code xử lý khi nhấn nút
+});</code></pre>
+
+    <h3>1.3. Kiểm tra dữ liệu hợp lệ (validate)</h3>
+<pre><code>if (ten === "" || isNaN(tien) || tien &lt;= 0) {
+    alert("Vui lòng nhập dữ liệu hợp lệ");
+    return;   // dừng hàm, không thêm
+}</code></pre>
+    <div class="key">🔑 Nhớ 3 kiểu kiểm tra hay gặp:<br>
+      • Rỗng: <span class="inline">ten === ""</span><br>
+      • Không phải số: <span class="inline">isNaN(tien)</span><br>
+      • Ngoài khoảng: <span class="inline">soNgay &lt; 1 || soNgay &gt; 30</span></div>
+
+    <h3>1.4. Mảng &amp; thêm phần tử (object)</h3>
+<pre><code>let danhSach = [];
+danhSach.push({ ten: ten, tien: tien, loai: loai });
+// viết gọn (ES6): danhSach.push({ ten, tien, loai });</code></pre>
+
+    <h3>1.5. Tính tổng &amp; cảnh báo theo ngưỡng</h3>
+<pre><code>// Lọc + cộng dồn
+const tongChi = danhSach
+    .filter(x =&gt; x.loai === "Chi")
+    .reduce((s, x) =&gt; s + x.tien, 0);
+
+if (tongChi &gt; 500000) {
+    alert("Chi tiêu đã vượt 500.000đ");
+}</code></pre>
+
+    <h3>1.6. Tính ngày (khi đề yêu cầu hạn trả)</h3>
+<pre><code>const hanTra = new Date();
+hanTra.setDate(hanTra.getDate() + soNgay); // cộng thêm số ngày
+// so sánh quá hạn: hanTra &lt; new Date()</code></pre>
+  </section>
+
+  <!-- ===== 2 jQuery ===== -->
+  <section id="jquery">
+    <h2>2. jQuery <span class="badge">Yêu cầu 2</span></h2>
+    <div class="tip">Nhớ nhúng thư viện jQuery (đề đã nhúng sẵn). Cú pháp cốt lõi: <span class="inline">$("#id")</span>.</div>
+
+    <h3>2.1. Chọn phần tử &amp; đọc/ghi</h3>
+<pre><code>$("#timKiem").val();          // đọc giá trị ô input
+$("#tongThu").text("100đ");   // ghi nội dung chữ
+$("#tbody").empty();          // xóa sạch nội dung
+$("#tbody").append(html);     // thêm vào cuối</code></pre>
+
+    <h3>2.2. Đổ dữ liệu ra bảng</h3>
+<pre><code>function hienThiBang() {
+    $("#tbody").empty();
+    danhSach.forEach(function (gd, i) {
+        const row = "&lt;tr&gt;" +
+            "&lt;td&gt;" + gd.ten + "&lt;/td&gt;" +
+            "&lt;td&gt;" + gd.tien + "&lt;/td&gt;" +
+            "&lt;td&gt;&lt;button class='xoa' data-i='" + i + "'&gt;Xóa&lt;/button&gt;&lt;/td&gt;" +
+            "&lt;/tr&gt;";
+        $("#tbody").append(row);
+    });
+}</code></pre>
+
+    <h3>2.3. Lọc &amp; tìm kiếm</h3>
+<pre><code>const tuKhoa = $("#timKiem").val().toLowerCase();
+danhSach.forEach(function (gd) {
+    if (loc !== "Tất cả" &amp;&amp; gd.loai !== loc) return;          // lọc theo loại
+    if (tuKhoa &amp;&amp; !gd.ten.toLowerCase().includes(tuKhoa)) return; // tìm kiếm
+    // ... hiển thị dòng
+});</code></pre>
+
+    <h3>2.4. Gắn sự kiện</h3>
+<pre><code>$("#locChi").click(function () { loc = "Chi"; hienThiBang(); });
+$("#timKiem").on("keyup", hienThiBang);  // gõ tới đâu lọc tới đó</code></pre>
+
+    <h3>2.5. Sự kiện cho phần tử tạo động (QUAN TRỌNG)</h3>
+    <div class="warn">⚠️ Nút "Xóa"/"Trả" được tạo bằng JavaScript nên phải dùng <b>event delegation</b>, gắn vào phần tử cha có sẵn:</div>
+<pre><code>$("#tbody").on("click", ".xoa", function () {
+    const i = $(this).data("i");   // đọc data-i
+    danhSach.splice(i, 1);         // xóa phần tử thứ i
+    hienThiBang();                 // vẽ lại bảng
+});</code></pre>
+  </section>
+
+  <!-- ===== 3 React ===== -->
+  <section id="react">
+    <h2>3. React &amp; Hooks <span class="badge">Yêu cầu 3</span></h2>
+    <div class="tip">Đề nhúng sẵn React + ReactDOM + Babel. Code React viết trong <span class="inline">&lt;script type="text/babel"&gt;</span> để dùng được cú pháp JSX.</div>
+
+    <h3>3.1. Khung Function Component</h3>
+<pre><code>const { useState, useEffect } = React;
+
+function TranHoang() {           // tên theo họ tên SV
+    return (
+        &lt;div&gt;Nội dung&lt;/div&gt;
+    );
+}
+ReactDOM.createRoot(document.getElementById("reactRoot"))
+        .render(&lt;TranHoang /&gt;);</code></pre>
+
+    <h3>3.2. useState — quản lý dữ liệu nhập</h3>
+<pre><code>const [hanMuc, setHanMuc] = useState("");  // giá trị đầu = rỗng
+
+&lt;input value={hanMuc}
+       onChange={e =&gt; setHanMuc(e.target.value)} /&gt;
+&lt;button onClick={capNhat}&gt;Cập nhật&lt;/button&gt;</code></pre>
+    <div class="key">🔑 <span class="inline">useState</span> trả về cặp <b>[giá trị, hàm đổi giá trị]</b>. Muốn đổi thì gọi hàm set, KHÔNG gán trực tiếp.</div>
+
+    <h3>3.3. Xử lý &amp; hiển thị kết quả</h3>
+<pre><code>const [kq, setKq] = useState(null);
+
+function capNhat() {
+    const hm = parseFloat(hanMuc);
+    if (isNaN(hm) || hm &lt;= 0) { setKq({ loi: true }); return; }
+    setKq({ loi: false, conLai: hm - daChi });
+}
+
+// trong JSX: hiển thị có điều kiện
+{kq &amp;&amp; (kq.loi
+    ? &lt;div&gt;Lỗi dữ liệu&lt;/div&gt;
+    : &lt;div&gt;Còn lại {kq.conLai}đ&lt;/div&gt;)}</code></pre>
+
+    <h3>3.4. useEffect — cập nhật tiêu đề tab</h3>
+<pre><code>useEffect(() =&gt; {
+    if (kq &amp;&amp; !kq.loi) {
+        document.title = kq.vuot
+            ? "Đã vượt hạn mức!"
+            : "Còn " + kq.conLai + "đ";
+    }
+}, [kq]);   // [kq] = chạy lại mỗi khi kq đổi</code></pre>
+    <div class="key">🔑 <span class="inline">useEffect(fn, [a, b])</span>: hàm <span class="inline">fn</span> chạy sau mỗi lần render mà <span class="inline">a</span> hoặc <span class="inline">b</span> thay đổi. Đây chính là chỗ để <b>đổi <span class="inline">document.title</span></b> theo trạng thái.</div>
+  </section>
+
+  <!-- ===== 4 Checklist ===== -->
+  <section id="checklist">
+    <h2>4. Checklist &amp; lỗi thường gặp</h2>
+    <h3>✅ Checklist trước khi nộp</h3>
+    <ul>
+      <li>Yêu cầu 1: nhập – kiểm tra hợp lệ – thêm vào mảng – cảnh báo ngưỡng đều chạy.</li>
+      <li>Yêu cầu 2: bảng hiển thị, các nút lọc, ô tìm kiếm, nút xóa/trả, các số tổng đều đúng.</li>
+      <li>Yêu cầu 3: Component đặt đúng tên họ tên, useState + useEffect đổi tiêu đề tab hoạt động.</li>
+      <li>Mở lại trang, thử nhập sai (rỗng, số âm) để chắc phần kiểm tra lỗi chạy.</li>
+      <li>Đặt tên file nộp đúng cú pháp.</li>
+    </ul>
+    <h3>🐞 Lỗi hay gặp</h3>
+    <table>
+      <tr><th>Triệu chứng</th><th>Nguyên nhân / Cách sửa</th></tr>
+      <tr><td>Nút Xóa không hoạt động</td><td>Dòng tạo động — phải dùng <span class="inline">$("#tbody").on("click", ".xoa", ...)</span></td></tr>
+      <tr><td><span class="inline">$ is not defined</span></td><td>Chưa nhúng jQuery, hoặc code jQuery chạy trước khi thư viện tải xong</td></tr>
+      <tr><td>Số tiền cộng ra "4500045000"</td><td>Quên <span class="inline">parseFloat</span> — đang cộng chuỗi, không phải số</td></tr>
+      <tr><td>React không hiện gì</td><td>Quên <span class="inline">type="text/babel"</span>, hoặc sai id ở <span class="inline">createRoot</span></td></tr>
+      <tr><td>Giá trị input React không đổi</td><td>Thiếu <span class="inline">onChange</span> hoặc gán trực tiếp thay vì gọi hàm set</td></tr>
+      <tr><td>Tiêu đề tab không đổi</td><td>Thiếu <span class="inline">useEffect</span> hoặc thiếu dependency <span class="inline">[kq]</span></td></tr>
+    </table>
+  </section>
+
+  <div class="foot">Tài liệu ôn tập — Khoa Công nghệ Thông tin · Trường Cao đẳng Nghề TP. Hồ Chí Minh</div>
+</div>
+</body>
+</html>

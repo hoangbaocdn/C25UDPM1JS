@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản lý thuê xe đạp – Đề ôn</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+body{background:#f4f6fb;padding:0 0 60px}
+.topbar{background:#0d47a1;color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar a.back{background:rgba(255,255,255,.16);color:#fff;padding:6px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+.topbar a.back:hover{background:rgba(255,255,255,.3)}
+.topbar .t{font-weight:800;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:18px}
+.panel{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:18px 20px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.panel h2{color:#0d47a1;font-size:18px;margin-bottom:6px}
+.panel p{font-size:14px;color:#555;margin-bottom:10px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 2px}
+.tb{border:none;cursor:pointer;font-weight:700;font-size:14px;padding:10px 18px;border-radius:9px;color:#fff}
+.tb.dl{background:#2e7d32}.tb.dl:hover{background:#1b5e20}
+.tb.sol{background:#ef6c00}.tb.sol:hover{background:#e65100}
+.tb.demo{background:#1565c0}.tb.demo:hover{background:#0d47a1}
+iframe.preview{width:100%;height:760px;border:1px solid #e3e9f2;border-radius:12px;background:#eef2f7}
+.sol-box{display:none;margin-top:16px}
+.sol-box.show{display:block}
+.sol-box h3{color:#e65100;font-size:15px;margin:14px 0 6px}
+pre{background:#1e1e2e;color:#e4e4e7;border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:6px 0}
+code{font-family:Consolas,monospace}
+.note{background:#fff8e1;border-left:4px solid #f0a500;border-radius:6px;padding:10px 14px;font-size:13.5px;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <span class="t">📝 Quản lý thuê xe đạp</span>
+  <span style="opacity:.8;font-size:13px">(Dạng 2 – Mượn/Trả)</span>
+</div>
+
+<div class="wrap">
+  <div class="panel">
+    <h2>Đề bài</h2>
+    <p>Đăng ký thuê, trạng thái, giới hạn số xe. Hoàn thành <b>3 yêu cầu</b>: (1) JavaScript thuần — (2) jQuery — (3) React.</p>
+    <div class="toolbar">
+      <a class="tb dl" href="../khung/On2B_ThueXeDap.html" download>⬇ Tải file khung (.html)</a>
+      <button class="tb sol" onclick="toggleSol()">💡 Xem lời giải</button>
+      <button class="tb demo" onclick="runDemo()">▶ Chạy lời giải mẫu</button>
+    </div>
+    <div class="note">Tải file khung về máy, mở bằng VS Code và viết code JavaScript vào vùng ghi chú trong 3 khối &lt;script&gt;. Mở bằng trình duyệt để chạy thử.</div>
+  </div>
+
+  <div class="panel">
+    <h2>Giao diện</h2>
+    <iframe class="preview" id="preview" src="../khung/On2B_ThueXeDap.html"></iframe>
+  </div>
+
+  <div class="panel sol-box" id="solBox">
+    <h2>💡 Lời giải mẫu</h2>
+    <h3>Yêu cầu 1 &amp; 2 — JavaScript &amp; jQuery</h3>
+    <pre><code>let danhSach = [];
+let locHienTai = &#x27;Tất cả&#x27;;
+
+function dinhDangNgay(d) {
+  return d.getDate().toString().padStart(2, &#x27;0&#x27;) + &#x27;/&#x27; + (d.getMonth() + 1).toString().padStart(2, &#x27;0&#x27;);
+}
+function quaHan(s) {
+  return !s.daTra &amp;&amp; s.hanTra &lt; new Date();
+}
+
+// ===== YÊU CẦU 1: JavaScript =====
+document.getElementById(&#x27;btnMuon&#x27;).addEventListener(&#x27;click&#x27;, function () {
+  const tenSach = document.getElementById(&#x27;tenSach&#x27;).value.trim();
+  const nguoiMuon = document.getElementById(&#x27;nguoiMuon&#x27;).value.trim();
+  const soNgay = parseInt(document.getElementById(&#x27;soNgay&#x27;).value);
+  const tb1 = document.getElementById(&#x27;tb1&#x27;);
+
+  if (tenSach === &#x27;&#x27; || nguoiMuon === &#x27;&#x27; || isNaN(soNgay) || soNgay &lt; 1 || soNgay &gt; 30) {
+    tb1.textContent = &#x27;⚠️ Vui lòng nhập dữ liệu hợp lệ (số ngày 1–30).&#x27;;
+    return;
+  }
+  const hanTra = new Date();
+  hanTra.setDate(hanTra.getDate() + soNgay);
+
+  danhSach.push({ tenSach, nguoiMuon, soNgay, hanTra, daTra: false });
+  tb1.textContent = &#x27;✅ Đã mượn &quot;&#x27; + tenSach + &#x27;&quot;, hạn trả &#x27; + dinhDangNgay(hanTra) + &#x27;.&#x27;;
+  document.getElementById(&#x27;tenSach&#x27;).value = &#x27;&#x27;;
+  document.getElementById(&#x27;nguoiMuon&#x27;).value = &#x27;&#x27;;
+  document.getElementById(&#x27;soNgay&#x27;).value = &#x27;&#x27;;
+
+  if (soNgay &gt; 14) alert(&#x27;Thời gian mượn vượt 14 ngày!&#x27;);
+  hienThiBang();
+});
+
+// ===== YÊU CẦU 2: jQuery =====
+function trangThai(s) {
+  if (s.daTra) return { text: &#x27;Đã trả&#x27;, mau: &#x27;background:#e8f5e9;color:#2e7d32&#x27; };
+  if (quaHan(s)) return { text: &#x27;Quá hạn&#x27;, mau: &#x27;background:#ffebee;color:#c62828&#x27; };
+  return { text: &#x27;Đang mượn&#x27;, mau: &#x27;background:#fff3e0;color:#ef6c00&#x27; };
+}
+
+function hienThiBang() {
+  const tuKhoa = $(&#x27;#timKiem&#x27;).val().toLowerCase();
+  $(&#x27;#tbody&#x27;).empty();
+
+  danhSach.forEach(function (s, i) {
+    const tt = trangThai(s);
+    // lọc theo trạng thái
+    if (locHienTai === &#x27;Đang mượn&#x27; &amp;&amp; !(!s.daTra &amp;&amp; !quaHan(s))) return;
+    if (locHienTai === &#x27;Đã trả&#x27; &amp;&amp; !s.daTra) return;
+    if (locHienTai === &#x27;Quá hạn&#x27; &amp;&amp; !quaHan(s)) return;
+    // tìm theo tên sách
+    if (tuKhoa &amp;&amp; !s.tenSach.toLowerCase().includes(tuKhoa)) return;
+
+    const nut = s.daTra ? &#x27;✔️&#x27; :
+      &#x27;&lt;button class=&quot;btn g tra&quot; data-i=&quot;&#x27; + i + &#x27;&quot;&gt;↩️ Trả&lt;/button&gt;&#x27;;
+    $(&#x27;#tbody&#x27;).append($(&#x27;&lt;tr&gt;&#x27; +
+      &#x27;&lt;td&gt;&#x27; + s.tenSach + &#x27;&lt;/td&gt;&#x27; +
+      &#x27;&lt;td&gt;&#x27; + s.nguoiMuon + &#x27;&lt;/td&gt;&#x27; +
+      &#x27;&lt;td&gt;&#x27; + dinhDangNgay(s.hanTra) + &#x27;&lt;/td&gt;&#x27; +
+      &#x27;&lt;td&gt;&lt;span class=&quot;tag&quot; style=&quot;&#x27; + tt.mau + &#x27;&quot;&gt;&#x27; + tt.text + &#x27;&lt;/span&gt;&lt;/td&gt;&#x27; +
+      &#x27;&lt;td&gt;&#x27; + nut + &#x27;&lt;/td&gt;&lt;/tr&gt;&#x27;));
+  });
+
+  // đếm
+  $(&#x27;#soMuon&#x27;).text(danhSach.filter(s =&gt; !s.daTra &amp;&amp; !quaHan(s)).length);
+  $(&#x27;#soQuaHan&#x27;).text(danhSach.filter(s =&gt; quaHan(s)).length);
+  $(&#x27;#soTra&#x27;).text(danhSach.filter(s =&gt; s.daTra).length);
+}
+
+$(&#x27;#locTatCa&#x27;).click(() =&gt; { locHienTai = &#x27;Tất cả&#x27;; hienThiBang(); });
+$(&#x27;#locMuon&#x27;).click(() =&gt; { locHienTai = &#x27;Đang mượn&#x27;; hienThiBang(); });
+$(&#x27;#locTra&#x27;).click(() =&gt; { locHienTai = &#x27;Đã trả&#x27;; hienThiBang(); });
+$(&#x27;#locQuaHan&#x27;).click(() =&gt; { locHienTai = &#x27;Quá hạn&#x27;; hienThiBang(); });
+$(&#x27;#timKiem&#x27;).on(&#x27;keyup&#x27;, hienThiBang);
+$(&#x27;#tbody&#x27;).on(&#x27;click&#x27;, &#x27;.tra&#x27;, function () {
+  danhSach[$(this).data(&#x27;i&#x27;)].daTra = true;
+  hienThiBang();
+});</code></pre>
+    <h3>Yêu cầu 3 — React (type="text/babel")</h3>
+    <pre><code>const { useState, useEffect } = React;
+
+function TranHoang() {
+  const [gioiHan, setGioiHan] = useState(&#x27;&#x27;);
+  const [kq, setKq] = useState(null);
+
+  function capNhat() {
+    const gh = parseInt(gioiHan);
+    if (isNaN(gh) || gh &lt;= 0) { setKq({ loi: true, text: &#x27;⚠️ Giới hạn không hợp lệ.&#x27; }); return; }
+    const dangMuon = danhSach.filter(s =&gt; !s.daTra).length;
+    setKq({ loi: false, dangMuon, conLai: gh - dangMuon, vuot: dangMuon &gt;= gh });
+  }
+
+  useEffect(() =&gt; {
+    if (kq &amp;&amp; !kq.loi) {
+      document.title = kq.vuot ? &#x27;Đã đạt giới hạn mượn!&#x27; : &#x27;Đang mượn &#x27; + kq.dangMuon + &#x27; sách&#x27;;
+    }
+  }, [kq]);
+
+  return (
+    &lt;div&gt;
+      &lt;div className=&quot;row&quot;&gt;
+        &lt;span className=&quot;lb&quot;&gt;Số sách tối đa:&lt;/span&gt;
+        &lt;input value={gioiHan} onChange={e =&gt; setGioiHan(e.target.value)} placeholder=&quot;VD: 5&quot; /&gt;
+        &lt;button className=&quot;btn b&quot; onClick={capNhat}&gt;Cập nhật&lt;/button&gt;
+      &lt;/div&gt;
+      {kq &amp;&amp; (kq.loi
+        ? &lt;div className=&quot;result&quot; style={{ background: &#x27;#ffebee&#x27;, borderColor: &#x27;#ef9a9a&#x27;, color: &#x27;#c62828&#x27; }}&gt;{kq.text}&lt;/div&gt;
+        : &lt;div className=&quot;result&quot; style={kq.vuot ? { background: &#x27;#ffebee&#x27;, borderColor: &#x27;#ef9a9a&#x27;, color: &#x27;#c62828&#x27; } : {}}&gt;
+            Đang mượn {kq.dangMuon} sách — {kq.vuot ? &#x27;Đã đạt giới hạn mượn!&#x27; : &#x27;Còn được mượn &#x27; + kq.conLai + &#x27; sách&#x27;}
+          &lt;/div&gt;)}
+    &lt;/div&gt;
+  );
+}
+ReactDOM.createRoot(document.getElementById(&#x27;reactRoot&#x27;)).render(&lt;TranHoang /&gt;);</code></pre>
+  </div>
+</div>
+
+<script>
+function toggleSol(){
+  var b=document.getElementById('solBox');
+  b.classList.toggle('show');
+  if(b.classList.contains('show')) b.scrollIntoView({behavior:'smooth'});
+}
+function runDemo(){
+  document.getElementById('preview').src='../loigiai/On2B_ThueXeDap.html';
+}
+</script>
+</body>
+</html>

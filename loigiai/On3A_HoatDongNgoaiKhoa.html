@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đề ôn – Đăng Ký Hoạt Động Ngoại Khóa</title>
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.4/babel.min.js"></script>
+</head>
+<body class="theme-pink">
+<div class="app">
+  <div class="hd"><h1>🎉 ĐĂNG KÝ HOẠT ĐỘNG NGOẠI KHÓA</h1><p>LỜI GIẢI MẪU – JavaScript, jQuery, React</p></div>
+  <div class="sec">
+    <h2>1. Đăng ký môn học (JavaScript)</h2>
+    <div class="row"><span class="lb">Tên môn:</span><input id="tenMon" placeholder="VD: Lập trình Web"></div>
+    <div class="row"><span class="lb">Số tín chỉ:</span><input id="tinChi" type="number" placeholder="1 - 5">
+      <span class="lb">Học kỳ:</span>
+      <select id="hocKy"><option value="HK1">HK1</option><option value="HK2">HK2</option></select>
+      <button class="btn g" id="btnDangKy">+ Đăng ký</button></div>
+    <div id="tb1" class="note" style="background:#fff8e1;border:1px dashed #f0c040;color:#7a5c00"></div>
+  </div>
+  <div class="sec">
+    <h2>2. Danh sách &amp; lọc (jQuery)</h2>
+    <div class="row">
+      <button class="btn b" id="locTatCa">Tất cả</button>
+      <button class="btn o" id="locHK1">HK1</button>
+      <button class="btn g" id="locHK2">HK2</button>
+      <input id="timKiem" placeholder="🔍 Tìm theo tên môn..." style="max-width:180px">
+    </div>
+    <table id="bang">
+      <thead><tr><th>Tên môn</th><th>Tín chỉ</th><th>Học kỳ</th><th>Hủy</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="sum">
+      <div class="card"><div class="t">Tổng số môn</div><div class="v" id="tongMon" style="color:#00695c">0</div></div>
+      <div class="card"><div class="t">Tổng tín chỉ</div><div class="v" id="tongTC" style="color:#ef6c00">0</div></div>
+    </div>
+  </div>
+  <div class="sec">
+    <h2>3. Tổng kết tín chỉ (React)</h2>
+    <div id="reactRoot"></div>
+  </div>
+</div>
+
+<script>
+let danhSach = [];
+let locHienTai = 'Tất cả';
+
+// ===== YÊU CẦU 1: JavaScript =====
+document.getElementById('btnDangKy').addEventListener('click', function () {
+  const tenMon = document.getElementById('tenMon').value.trim();
+  const tinChi = parseInt(document.getElementById('tinChi').value);
+  const hocKy = document.getElementById('hocKy').value;
+  const tb1 = document.getElementById('tb1');
+
+  if (tenMon === '' || isNaN(tinChi) || tinChi < 1 || tinChi > 5) {
+    tb1.textContent = '⚠️ Vui lòng nhập dữ liệu hợp lệ (tín chỉ 1–5).';
+    return;
+  }
+  danhSach.push({ tenMon, tinChi, hocKy });
+  tb1.textContent = '✅ Đã đăng ký môn "' + tenMon + '".';
+  document.getElementById('tenMon').value = '';
+  document.getElementById('tinChi').value = '';
+
+  const tongTC = danhSach.reduce((s, m) => s + m.tinChi, 0);
+  if (tongTC > 24) alert('Tổng tín chỉ đã vượt 24!');
+  hienThiBang();
+});
+
+// ===== YÊU CẦU 2: jQuery =====
+function hienThiBang() {
+  const tuKhoa = $('#timKiem').val().toLowerCase();
+  $('#tbody').empty();
+
+  danhSach.forEach(function (m, i) {
+    if (locHienTai !== 'Tất cả' && m.hocKy !== locHienTai) return;
+    if (tuKhoa && !m.tenMon.toLowerCase().includes(tuKhoa)) return;
+    $('#tbody').append($('<tr>' +
+      '<td>' + m.tenMon + '</td>' +
+      '<td>' + m.tinChi + '</td>' +
+      '<td><span class="tag" style="background:#e0f2f1;color:#00695c">' + m.hocKy + '</span></td>' +
+      '<td><button class="btn r huy" data-i="' + i + '">🗑️</button></td>' +
+      '</tr>'));
+  });
+
+  $('#tongMon').text(danhSach.length);
+  $('#tongTC').text(danhSach.reduce((s, m) => s + m.tinChi, 0));
+}
+
+$('#locTatCa').click(() => { locHienTai = 'Tất cả'; hienThiBang(); });
+$('#locHK1').click(() => { locHienTai = 'HK1'; hienThiBang(); });
+$('#locHK2').click(() => { locHienTai = 'HK2'; hienThiBang(); });
+$('#timKiem').on('keyup', hienThiBang);
+$('#tbody').on('click', '.huy', function () {
+  danhSach.splice($(this).data('i'), 1);
+  hienThiBang();
+});
+</script>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+function TranHoang() {
+  const [tcToiDa, setTcToiDa] = useState('');
+  const [kq, setKq] = useState(null);
+
+  function capNhat() {
+    const max = parseInt(tcToiDa);
+    if (isNaN(max) || max <= 0) { setKq({ loi: true, text: '⚠️ Số tín chỉ tối đa không hợp lệ.' }); return; }
+    const daDK = danhSach.reduce((s, m) => s + m.tinChi, 0);
+    setKq({ loi: false, daDK, conLai: max - daDK, vuot: daDK > max });
+  }
+
+  useEffect(() => {
+    if (kq && !kq.loi) {
+      document.title = kq.vuot ? 'Đã vượt số tín chỉ tối đa!' : 'Còn ' + kq.conLai + ' tín chỉ';
+    }
+  }, [kq]);
+
+  return (
+    <div>
+      <div className="row">
+        <span className="lb">Tín chỉ tối đa:</span>
+        <input value={tcToiDa} onChange={e => setTcToiDa(e.target.value)} placeholder="VD: 24" />
+        <button className="btn b" onClick={capNhat}>Cập nhật</button>
+      </div>
+      {kq && (kq.loi
+        ? <div className="result" style={{ background: '#ffebee', borderColor: '#ef9a9a', color: '#c62828' }}>{kq.text}</div>
+        : <div className="result" style={kq.vuot ? { background: '#ffebee', borderColor: '#ef9a9a', color: '#c62828' } : {}}>
+            Đã đăng ký {kq.daDK} tín chỉ — {kq.vuot ? 'Đã vượt số tín chỉ tối đa!' : 'Còn được đăng ký ' + kq.conLai + ' tín chỉ'}
+          </div>)}
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('reactRoot')).render(<TranHoang />);
+</script>
+</body>
+</html>

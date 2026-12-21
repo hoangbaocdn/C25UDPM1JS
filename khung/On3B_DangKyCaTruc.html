@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đề ôn – Đăng Ký Ca Trực</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.4/babel.min.js"></script>
+</head>
+<body class="theme-indigo">
+<div class="app">
+  <div class="hd"><h1>📋 ĐĂNG KÝ CA TRỰC</h1><p>Đề thi thực hành – JavaScript, jQuery, React</p></div>
+
+  <div class="sec">
+    <h2>1. Đăng ký môn học (JavaScript)</h2>
+    <div class="row"><span class="lb">Tên môn:</span><input id="tenMon" placeholder="VD: Lập trình Web"></div>
+    <div class="row"><span class="lb">Số tín chỉ:</span><input id="tinChi" type="number" placeholder="1 - 5">
+      <span class="lb">Học kỳ:</span>
+      <select id="hocKy"><option value="HK1">HK1</option><option value="HK2">HK2</option></select>
+      <button class="btn g" id="btnDangKy">+ Đăng ký</button></div>
+    <div id="tb1" class="note" style="background:#fff8e1;border:1px dashed #f0c040;color:#7a5c00"></div>
+  </div>
+
+  <div class="sec">
+    <h2>2. Danh sách &amp; lọc (jQuery)</h2>
+    <div class="row">
+      <button class="btn b" id="locTatCa">Tất cả</button>
+      <button class="btn o" id="locHK1">HK1</button>
+      <button class="btn g" id="locHK2">HK2</button>
+      <input id="timKiem" placeholder="🔍 Tìm theo tên môn..." style="max-width:180px">
+    </div>
+    <table id="bang">
+      <thead><tr><th>Tên môn</th><th>Tín chỉ</th><th>Học kỳ</th><th>Hủy</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="sum">
+      <div class="card"><div class="t">Tổng số môn</div><div class="v" id="tongMon" style="color:#00695c">0</div></div>
+      <div class="card"><div class="t">Tổng tín chỉ</div><div class="v" id="tongTC" style="color:#ef6c00">0</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>3. Tổng kết tín chỉ (React)</h2>
+    <div id="reactRoot"></div>
+  </div>
+</div>
+
+<!-- =================================================================== -->
+<!--   SINH VIÊN VIẾT CODE JAVASCRIPT TẠI ĐÂY                             -->
+<!-- =================================================================== -->
+<script>
+// Mảng lưu môn học: mỗi phần tử { tenMon, tinChi, hocKy }
+let danhSach = [];
+
+// ----- YÊU CẦU 1: Đăng ký môn học bằng JavaScript -----
+// Gợi ý: lấy #tenMon, #tinChi, #hocKy; kiểm tra hợp lệ (không rỗng, tín chỉ 1-5);
+// thêm vào mảng; nếu tổng tín chỉ > 24 thì alert; gọi hienThiBang().
+
+
+
+
+// ----- YÊU CẦU 2: Danh sách, lọc bằng jQuery -----
+// Gợi ý: viết hàm hienThiBang(); lọc theo HK1/HK2 + tìm theo tên môn;
+// nút "Hủy" xóa dòng; tính Tổng số môn và Tổng tín chỉ.
+
+
+
+
+</script>
+
+<script type="text/babel">
+// ----- YÊU CẦU 3: Tổng kết tín chỉ bằng React -----
+// Gợi ý: Function Component tên theo họ tên; useState cho tín chỉ tối đa;
+// useEffect cập nhật document.title; tính tổng đã đăng ký và số còn lại.
+const { useState, useEffect } = React;
+
+function TranHoang() {
+  // viết code tại đây
+  return null;
+}
+ReactDOM.createRoot(document.getElementById('reactRoot')).render(<TranHoang />);
+</script>
+</body>
+</html>

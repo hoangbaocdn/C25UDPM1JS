@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đăng ký hoạt động ngoại khóa – Đề ôn</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+body{background:#f4f6fb;padding:0 0 60px}
+.topbar{background:#0d47a1;color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar a.back{background:rgba(255,255,255,.16);color:#fff;padding:6px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+.topbar a.back:hover{background:rgba(255,255,255,.3)}
+.topbar .t{font-weight:800;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:18px}
+.panel{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:18px 20px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.panel h2{color:#0d47a1;font-size:18px;margin-bottom:6px}
+.panel p{font-size:14px;color:#555;margin-bottom:10px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 2px}
+.tb{border:none;cursor:pointer;font-weight:700;font-size:14px;padding:10px 18px;border-radius:9px;color:#fff}
+.tb.dl{background:#2e7d32}.tb.dl:hover{background:#1b5e20}
+.tb.sol{background:#ef6c00}.tb.sol:hover{background:#e65100}
+.tb.demo{background:#1565c0}.tb.demo:hover{background:#0d47a1}
+iframe.preview{width:100%;height:760px;border:1px solid #e3e9f2;border-radius:12px;background:#eef2f7}
+.sol-box{display:none;margin-top:16px}
+.sol-box.show{display:block}
+.sol-box h3{color:#e65100;font-size:15px;margin:14px 0 6px}
+pre{background:#1e1e2e;color:#e4e4e7;border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:6px 0}
+code{font-family:Consolas,monospace}
+.note{background:#fff8e1;border-left:4px solid #f0a500;border-radius:6px;padding:10px 14px;font-size:13.5px;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <span class="t">📝 Đăng ký hoạt động ngoại khóa</span>
+  <span style="opacity:.8;font-size:13px">(Dạng 3 – Đăng ký)</span>
+</div>
+
+<div class="wrap">
+  <div class="panel">
+    <h2>Đề bài</h2>
+    <p>Đăng ký hoạt động, lọc theo đợt, tổng kết. Hoàn thành <b>3 yêu cầu</b>: (1) JavaScript thuần — (2) jQuery — (3) React.</p>
+    <div class="toolbar">
+      <a class="tb dl" href="../khung/On3A_HoatDongNgoaiKhoa.html" download>⬇ Tải file khung (.html)</a>
+      <button class="tb sol" onclick="toggleSol()">💡 Xem lời giải</button>
+      <button class="tb demo" onclick="runDemo()">▶ Chạy lời giải mẫu</button>
+    </div>
+    <div class="note">Tải file khung về máy, mở bằng VS Code và viết code JavaScript vào vùng ghi chú trong 3 khối &lt;script&gt;. Mở bằng trình duyệt để chạy thử.</div>
+  </div>
+
+  <div class="panel">
+    <h2>Giao diện</h2>
+    <iframe class="preview" id="preview" src="../khung/On3A_HoatDongNgoaiKhoa.html"></iframe>
+  </div>
+
+  <div class="panel sol-box" id="solBox">
+    <h2>💡 Lời giải mẫu</h2>
+    <h3>Yêu cầu 1 &amp; 2 — JavaScript &amp; jQuery</h3>
+    <pre><code>let danhSach = [];
+let locHienTai = &#x27;Tất cả&#x27;;
+
+// ===== YÊU CẦU 1: JavaScript =====
+document.getElementById(&#x27;btnDangKy&#x27;).addEventListener(&#x27;click&#x27;, function () {
+  const tenMon = document.getElementById(&#x27;tenMon&#x27;).value.trim();
+  const tinChi = parseInt(document.getElementById(&#x27;tinChi&#x27;).value);
+  const hocKy = document.getElementById(&#x27;hocKy&#x27;).value;
+  const tb1 = document.getElementById(&#x27;tb1&#x27;);
+
+  if (tenMon === &#x27;&#x27; || isNaN(tinChi) || tinChi &lt; 1 || tinChi &gt; 5) {
+    tb1.textContent = &#x27;⚠️ Vui lòng nhập dữ liệu hợp lệ (tín chỉ 1–5).&#x27;;
+    return;
+  }
+  danhSach.push({ tenMon, tinChi, hocKy });
+  tb1.textContent = &#x27;✅ Đã đăng ký môn &quot;&#x27; + tenMon + &#x27;&quot;.&#x27;;
+  document.getElementById(&#x27;tenMon&#x27;).value = &#x27;&#x27;;
+  document.getElementById(&#x27;tinChi&#x27;).value = &#x27;&#x27;;
+
+  const tongTC = danhSach.reduce((s, m) =&gt; s + m.tinChi, 0);
+  if (tongTC &gt; 24) alert(&#x27;Tổng tín chỉ đã vượt 24!&#x27;);
+  hienThiBang();
+});
+
+// ===== YÊU CẦU 2: jQuery =====
+function hienThiBang() {
+  const tuKhoa = $(&#x27;#timKiem&#x27;).val().toLowerCase();
+  $(&#x27;#tbody&#x27;).empty();
+
+  danhSach.forEach(function (m, i) {
+    if (locHienTai !== &#x27;Tất cả&#x27; &amp;&amp; m.hocKy !== locHienTai) return;
+    if (tuKhoa &amp;&amp; !m.tenMon.toLowerCase().includes(tuKhoa)) return;
+    $(&#x27;#tbody&#x27;).append($(&#x27;&lt;tr&gt;&#x27; +
+      &#x27;&lt;td&gt;&#x27; + m.tenMon + &#x27;&lt;/td&gt;&#x27; +
+      &#x27;&lt;td&gt;&#x27; + m.tinChi + &#x27;&lt;/td&gt;&#x27; +
+      &#x27;&lt;td&gt;&lt;span class=&quot;tag&quot; style=&quot;background:#e0f2f1;color:#00695c&quot;&gt;&#x27; + m.hocKy + &#x27;&lt;/span&gt;&lt;/td&gt;&#x27; +
+      &#x27;&lt;td&gt;&lt;button class=&quot;btn r huy&quot; data-i=&quot;&#x27; + i + &#x27;&quot;&gt;🗑️&lt;/button&gt;&lt;/td&gt;&#x27; +
+      &#x27;&lt;/tr&gt;&#x27;));
+  });
+
+  $(&#x27;#tongMon&#x27;).text(danhSach.length);
+  $(&#x27;#tongTC&#x27;).text(danhSach.reduce((s, m) =&gt; s + m.tinChi, 0));
+}
+
+$(&#x27;#locTatCa&#x27;).click(() =&gt; { locHienTai = &#x27;Tất cả&#x27;; hienThiBang(); });
+$(&#x27;#locHK1&#x27;).click(() =&gt; { locHienTai = &#x27;HK1&#x27;; hienThiBang(); });
+$(&#x27;#locHK2&#x27;).click(() =&gt; { locHienTai = &#x27;HK2&#x27;; hienThiBang(); });
+$(&#x27;#timKiem&#x27;).on(&#x27;keyup&#x27;, hienThiBang);
+$(&#x27;#tbody&#x27;).on(&#x27;click&#x27;, &#x27;.huy&#x27;, function () {
+  danhSach.splice($(this).data(&#x27;i&#x27;), 1);
+  hienThiBang();
+});</code></pre>
+    <h3>Yêu cầu 3 — React (type="text/babel")</h3>
+    <pre><code>const { useState, useEffect } = React;
+
+function TranHoang() {
+  const [tcToiDa, setTcToiDa] = useState(&#x27;&#x27;);
+  const [kq, setKq] = useState(null);
+
+  function capNhat() {
+    const max = parseInt(tcToiDa);
+    if (isNaN(max) || max &lt;= 0) { setKq({ loi: true, text: &#x27;⚠️ Số tín chỉ tối đa không hợp lệ.&#x27; }); return; }
+    const daDK = danhSach.reduce((s, m) =&gt; s + m.tinChi, 0);
+    setKq({ loi: false, daDK, conLai: max - daDK, vuot: daDK &gt; max });
+  }
+
+  useEffect(() =&gt; {
+    if (kq &amp;&amp; !kq.loi) {
+      document.title = kq.vuot ? &#x27;Đã vượt số tín chỉ tối đa!&#x27; : &#x27;Còn &#x27; + kq.conLai + &#x27; tín chỉ&#x27;;
+    }
+  }, [kq]);
+
+  return (
+    &lt;div&gt;
+      &lt;div className=&quot;row&quot;&gt;
+        &lt;span className=&quot;lb&quot;&gt;Tín chỉ tối đa:&lt;/span&gt;
+        &lt;input value={tcToiDa} onChange={e =&gt; setTcToiDa(e.target.value)} placeholder=&quot;VD: 24&quot; /&gt;
+        &lt;button className=&quot;btn b&quot; onClick={capNhat}&gt;Cập nhật&lt;/button&gt;
+      &lt;/div&gt;
+      {kq &amp;&amp; (kq.loi
+        ? &lt;div className=&quot;result&quot; style={{ background: &#x27;#ffebee&#x27;, borderColor: &#x27;#ef9a9a&#x27;, color: &#x27;#c62828&#x27; }}&gt;{kq.text}&lt;/div&gt;
+        : &lt;div className=&quot;result&quot; style={kq.vuot ? { background: &#x27;#ffebee&#x27;, borderColor: &#x27;#ef9a9a&#x27;, color: &#x27;#c62828&#x27; } : {}}&gt;
+            Đã đăng ký {kq.daDK} tín chỉ — {kq.vuot ? &#x27;Đã vượt số tín chỉ tối đa!&#x27; : &#x27;Còn được đăng ký &#x27; + kq.conLai + &#x27; tín chỉ&#x27;}
+          &lt;/div&gt;)}
+    &lt;/div&gt;
+  );
+}
+ReactDOM.createRoot(document.getElementById(&#x27;reactRoot&#x27;)).render(&lt;TranHoang /&gt;);</code></pre>
+  </div>
+</div>
+
+<script>
+function toggleSol(){
+  var b=document.getElementById('solBox');
+  b.classList.toggle('show');
+  if(b.classList.contains('show')) b.scrollIntoView({behavior:'smooth'});
+}
+function runDemo(){
+  document.getElementById('preview').src='../loigiai/On3A_HoatDongNgoaiKhoa.html';
+}
+</script>
+</body>
+</html>

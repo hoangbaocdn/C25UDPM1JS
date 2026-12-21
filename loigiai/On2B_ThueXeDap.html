@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đề ôn – Quản Lý Thuê Xe Đạp</title>
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.4/babel.min.js"></script>
+</head>
+<body class="theme-pink">
+<div class="app">
+  <div class="hd"><h1>🚲 QUẢN LÝ THUÊ XE ĐẠP</h1><p>LỜI GIẢI MẪU – JavaScript, jQuery, React</p></div>
+  <div class="sec">
+    <h2>1. Đăng ký mượn sách (JavaScript)</h2>
+    <div class="row"><span class="lb">Tên sách:</span><input id="tenSach" placeholder="VD: Lập trình JavaScript"></div>
+    <div class="row"><span class="lb">Người mượn:</span><input id="nguoiMuon" placeholder="VD: Nguyễn Văn A"></div>
+    <div class="row"><span class="lb">Số ngày mượn:</span><input id="soNgay" type="number" placeholder="1 - 30">
+      <button class="btn g" id="btnMuon">+ Mượn</button></div>
+    <div id="tb1" class="note" style="background:#fff8e1;border:1px dashed #f0c040;color:#7a5c00"></div>
+  </div>
+  <div class="sec">
+    <h2>2. Danh sách &amp; trạng thái (jQuery)</h2>
+    <div class="row">
+      <button class="btn b" id="locTatCa">Tất cả</button>
+      <button class="btn o" id="locMuon">Đang mượn</button>
+      <button class="btn g" id="locTra">Đã trả</button>
+      <button class="btn r" id="locQuaHan">Quá hạn</button>
+      <input id="timKiem" placeholder="🔍 Tìm theo tên sách..." style="max-width:170px">
+    </div>
+    <table id="bang">
+      <thead><tr><th>Tên sách</th><th>Người mượn</th><th>Hạn trả</th><th>Trạng thái</th><th>Trả</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="sum">
+      <div class="card"><div class="t">Đang mượn</div><div class="v" id="soMuon" style="color:#ef6c00">0</div></div>
+      <div class="card"><div class="t">Quá hạn</div><div class="v" id="soQuaHan" style="color:#c62828">0</div></div>
+      <div class="card"><div class="t">Đã trả</div><div class="v" id="soTra" style="color:#2e7d32">0</div></div>
+    </div>
+  </div>
+  <div class="sec">
+    <h2>3. Giới hạn mượn (React)</h2>
+    <div id="reactRoot"></div>
+  </div>
+</div>
+
+<script>
+let danhSach = [];
+let locHienTai = 'Tất cả';
+
+function dinhDangNgay(d) {
+  return d.getDate().toString().padStart(2, '0') + '/' + (d.getMonth() + 1).toString().padStart(2, '0');
+}
+function quaHan(s) {
+  return !s.daTra && s.hanTra < new Date();
+}
+
+// ===== YÊU CẦU 1: JavaScript =====
+document.getElementById('btnMuon').addEventListener('click', function () {
+  const tenSach = document.getElementById('tenSach').value.trim();
+  const nguoiMuon = document.getElementById('nguoiMuon').value.trim();
+  const soNgay = parseInt(document.getElementById('soNgay').value);
+  const tb1 = document.getElementById('tb1');
+
+  if (tenSach === '' || nguoiMuon === '' || isNaN(soNgay) || soNgay < 1 || soNgay > 30) {
+    tb1.textContent = '⚠️ Vui lòng nhập dữ liệu hợp lệ (số ngày 1–30).';
+    return;
+  }
+  const hanTra = new Date();
+  hanTra.setDate(hanTra.getDate() + soNgay);
+
+  danhSach.push({ tenSach, nguoiMuon, soNgay, hanTra, daTra: false });
+  tb1.textContent = '✅ Đã mượn "' + tenSach + '", hạn trả ' + dinhDangNgay(hanTra) + '.';
+  document.getElementById('tenSach').value = '';
+  document.getElementById('nguoiMuon').value = '';
+  document.getElementById('soNgay').value = '';
+
+  if (soNgay > 14) alert('Thời gian mượn vượt 14 ngày!');
+  hienThiBang();
+});
+
+// ===== YÊU CẦU 2: jQuery =====
+function trangThai(s) {
+  if (s.daTra) return { text: 'Đã trả', mau: 'background:#e8f5e9;color:#2e7d32' };
+  if (quaHan(s)) return { text: 'Quá hạn', mau: 'background:#ffebee;color:#c62828' };
+  return { text: 'Đang mượn', mau: 'background:#fff3e0;color:#ef6c00' };
+}
+
+function hienThiBang() {
+  const tuKhoa = $('#timKiem').val().toLowerCase();
+  $('#tbody').empty();
+
+  danhSach.forEach(function (s, i) {
+    const tt = trangThai(s);
+    // lọc theo trạng thái
+    if (locHienTai === 'Đang mượn' && !(!s.daTra && !quaHan(s))) return;
+    if (locHienTai === 'Đã trả' && !s.daTra) return;
+    if (locHienTai === 'Quá hạn' && !quaHan(s)) return;
+    // tìm theo tên sách
+    if (tuKhoa && !s.tenSach.toLowerCase().includes(tuKhoa)) return;
+
+    const nut = s.daTra ? '✔️' :
+      '<button class="btn g tra" data-i="' + i + '">↩️ Trả</button>';
+    $('#tbody').append($('<tr>' +
+      '<td>' + s.tenSach + '</td>' +
+      '<td>' + s.nguoiMuon + '</td>' +
+      '<td>' + dinhDangNgay(s.hanTra) + '</td>' +
+      '<td><span class="tag" style="' + tt.mau + '">' + tt.text + '</span></td>' +
+      '<td>' + nut + '</td></tr>'));
+  });
+
+  // đếm
+  $('#soMuon').text(danhSach.filter(s => !s.daTra && !quaHan(s)).length);
+  $('#soQuaHan').text(danhSach.filter(s => quaHan(s)).length);
+  $('#soTra').text(danhSach.filter(s => s.daTra).length);
+}
+
+$('#locTatCa').click(() => { locHienTai = 'Tất cả'; hienThiBang(); });
+$('#locMuon').click(() => { locHienTai = 'Đang mượn'; hienThiBang(); });
+$('#locTra').click(() => { locHienTai = 'Đã trả'; hienThiBang(); });
+$('#locQuaHan').click(() => { locHienTai = 'Quá hạn'; hienThiBang(); });
+$('#timKiem').on('keyup', hienThiBang);
+$('#tbody').on('click', '.tra', function () {
+  danhSach[$(this).data('i')].daTra = true;
+  hienThiBang();
+});
+</script>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+function TranHoang() {
+  const [gioiHan, setGioiHan] = useState('');
+  const [kq, setKq] = useState(null);
+
+  function capNhat() {
+    const gh = parseInt(gioiHan);
+    if (isNaN(gh) || gh <= 0) { setKq({ loi: true, text: '⚠️ Giới hạn không hợp lệ.' }); return; }
+    const dangMuon = danhSach.filter(s => !s.daTra).length;
+    setKq({ loi: false, dangMuon, conLai: gh - dangMuon, vuot: dangMuon >= gh });
+  }
+
+  useEffect(() => {
+    if (kq && !kq.loi) {
+      document.title = kq.vuot ? 'Đã đạt giới hạn mượn!' : 'Đang mượn ' + kq.dangMuon + ' sách';
+    }
+  }, [kq]);
+
+  return (
+    <div>
+      <div className="row">
+        <span className="lb">Số sách tối đa:</span>
+        <input value={gioiHan} onChange={e => setGioiHan(e.target.value)} placeholder="VD: 5" />
+        <button className="btn b" onClick={capNhat}>Cập nhật</button>
+      </div>
+      {kq && (kq.loi
+        ? <div className="result" style={{ background: '#ffebee', borderColor: '#ef9a9a', color: '#c62828' }}>{kq.text}</div>
+        : <div className="result" style={kq.vuot ? { background: '#ffebee', borderColor: '#ef9a9a', color: '#c62828' } : {}}>
+            Đang mượn {kq.dangMuon} sách — {kq.vuot ? 'Đã đạt giới hạn mượn!' : 'Còn được mượn ' + kq.conLai + ' sách'}
+          </div>)}
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('reactRoot')).render(<TranHoang />);
+</script>
+</body>
+</html>

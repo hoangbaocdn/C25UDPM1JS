@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sổ quỹ lớp – Đề ôn</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+body{background:#f4f6fb;padding:0 0 60px}
+.topbar{background:#0d47a1;color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar a.back{background:rgba(255,255,255,.16);color:#fff;padding:6px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+.topbar a.back:hover{background:rgba(255,255,255,.3)}
+.topbar .t{font-weight:800;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:18px}
+.panel{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:18px 20px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.panel h2{color:#0d47a1;font-size:18px;margin-bottom:6px}
+.panel p{font-size:14px;color:#555;margin-bottom:10px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 2px}
+.tb{border:none;cursor:pointer;font-weight:700;font-size:14px;padding:10px 18px;border-radius:9px;color:#fff}
+.tb.dl{background:#2e7d32}.tb.dl:hover{background:#1b5e20}
+.tb.sol{background:#ef6c00}.tb.sol:hover{background:#e65100}
+.tb.demo{background:#1565c0}.tb.demo:hover{background:#0d47a1}
+iframe.preview{width:100%;height:760px;border:1px solid #e3e9f2;border-radius:12px;background:#eef2f7}
+.sol-box{display:none;margin-top:16px}
+.sol-box.show{display:block}
+.sol-box h3{color:#e65100;font-size:15px;margin:14px 0 6px}
+pre{background:#1e1e2e;color:#e4e4e7;border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:6px 0}
+code{font-family:Consolas,monospace}
+.note{background:#fff8e1;border-left:4px solid #f0a500;border-radius:6px;padding:10px 14px;font-size:13.5px;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <span class="t">📝 Sổ quỹ lớp</span>
+  <span style="opacity:.8;font-size:13px">(Dạng 1 – Chi tiêu)</span>
+</div>
+
+<div class="wrap">
+  <div class="panel">
+    <h2>Đề bài</h2>
+    <p>Ghi thu/chi quỹ lớp, lọc & tính số dư, hạn mức. Hoàn thành <b>3 yêu cầu</b>: (1) JavaScript thuần — (2) jQuery — (3) React.</p>
+    <div class="toolbar">
+      <a class="tb dl" href="../khung/On1B_SoQuyLop.html" download>⬇ Tải file khung (.html)</a>
+      <button class="tb sol" onclick="toggleSol()">💡 Xem lời giải</button>
+      <button class="tb demo" onclick="runDemo()">▶ Chạy lời giải mẫu</button>
+    </div>
+    <div class="note">Tải file khung về máy, mở bằng VS Code và viết code JavaScript vào vùng ghi chú trong 3 khối &lt;script&gt;. Mở bằng trình duyệt để chạy thử.</div>
+  </div>
+
+  <div class="panel">
+    <h2>Giao diện</h2>
+    <iframe class="preview" id="preview" src="../khung/On1B_SoQuyLop.html"></iframe>
+  </div>
+
+  <div class="panel sol-box" id="solBox">
+    <h2>💡 Lời giải mẫu</h2>
+    <h3>Yêu cầu 1 &amp; 2 — JavaScript &amp; jQuery</h3>
+    <pre><code>// ===== Dữ liệu chung =====
+let danhSach = [];
+let locHienTai = &#x27;Tất cả&#x27;;
+
+// ===== YÊU CẦU 1: JavaScript thuần =====
+document.getElementById(&#x27;btnThem&#x27;).addEventListener(&#x27;click&#x27;, function () {
+  const ten = document.getElementById(&#x27;ten&#x27;).value.trim();
+  const tien = parseFloat(document.getElementById(&#x27;tien&#x27;).value);
+  const loai = document.getElementById(&#x27;loai&#x27;).value;
+  const tb1 = document.getElementById(&#x27;tb1&#x27;);
+
+  // Kiểm tra dữ liệu hợp lệ
+  if (ten === &#x27;&#x27; || isNaN(tien) || tien &lt;= 0) {
+    tb1.textContent = &#x27;⚠️ Vui lòng nhập dữ liệu hợp lệ (tên không rỗng, số tiền &gt; 0).&#x27;;
+    return;
+  }
+
+  // Thêm vào mảng
+  danhSach.push({ ten: ten, tien: tien, loai: loai });
+  tb1.textContent = &#x27;✅ Đã thêm khoản &quot;&#x27; + ten + &#x27;&quot;.&#x27;;
+  document.getElementById(&#x27;ten&#x27;).value = &#x27;&#x27;;
+  document.getElementById(&#x27;tien&#x27;).value = &#x27;&#x27;;
+
+  // Cảnh báo khi tổng Chi vượt 500.000đ
+  const tongChi = danhSach.filter(x =&gt; x.loai === &#x27;Chi&#x27;).reduce((s, x) =&gt; s + x.tien, 0);
+  if (tongChi &gt; 500000) {
+    alert(&#x27;Chi tiêu đã vượt 500.000đ!&#x27;);
+  }
+
+  hienThiBang();
+});
+
+// ===== YÊU CẦU 2: jQuery =====
+function dinhDang(n) { return n.toLocaleString(&#x27;vi-VN&#x27;) + &#x27;đ&#x27;; }
+
+function hienThiBang() {
+  const tuKhoa = $(&#x27;#timKiem&#x27;).val().toLowerCase();
+  $(&#x27;#tbody&#x27;).empty();
+
+  danhSach.forEach(function (gd, i) {
+    // lọc theo loại + từ khóa
+    if (locHienTai !== &#x27;Tất cả&#x27; &amp;&amp; gd.loai !== locHienTai) return;
+    if (tuKhoa &amp;&amp; !gd.ten.toLowerCase().includes(tuKhoa)) return;
+
+    const mau = gd.loai === &#x27;Chi&#x27; ? &#x27;background:#ffebee;color:#c62828&#x27; : &#x27;background:#e8f5e9;color:#2e7d32&#x27;;
+    const row = $(&#x27;&lt;tr&gt;&#x27; +
+      &#x27;&lt;td&gt;&#x27; + gd.ten + &#x27;&lt;/td&gt;&#x27; +
+      &#x27;&lt;td&gt;&#x27; + dinhDang(gd.tien) + &#x27;&lt;/td&gt;&#x27; +
+      &#x27;&lt;td&gt;&lt;span class=&quot;tag&quot; style=&quot;&#x27; + mau + &#x27;&quot;&gt;&#x27; + gd.loai + &#x27;&lt;/span&gt;&lt;/td&gt;&#x27; +
+      &#x27;&lt;td&gt;&lt;button class=&quot;btn r xoa&quot; data-i=&quot;&#x27; + i + &#x27;&quot;&gt;🗑️&lt;/button&gt;&lt;/td&gt;&#x27; +
+      &#x27;&lt;/tr&gt;&#x27;);
+    $(&#x27;#tbody&#x27;).append(row);
+  });
+
+  // Tính tổng
+  const tongThu = danhSach.filter(x =&gt; x.loai === &#x27;Thu&#x27;).reduce((s, x) =&gt; s + x.tien, 0);
+  const tongChi = danhSach.filter(x =&gt; x.loai === &#x27;Chi&#x27;).reduce((s, x) =&gt; s + x.tien, 0);
+  $(&#x27;#tongThu&#x27;).text(dinhDang(tongThu));
+  $(&#x27;#tongChi&#x27;).text(dinhDang(tongChi));
+  $(&#x27;#soDu&#x27;).text(dinhDang(tongThu - tongChi));
+}
+
+// Nút lọc
+$(&#x27;#locTatCa&#x27;).click(function () { locHienTai = &#x27;Tất cả&#x27;; hienThiBang(); });
+$(&#x27;#locChi&#x27;).click(function () { locHienTai = &#x27;Chi&#x27;; hienThiBang(); });
+$(&#x27;#locThu&#x27;).click(function () { locHienTai = &#x27;Thu&#x27;; hienThiBang(); });
+// Tìm kiếm
+$(&#x27;#timKiem&#x27;).on(&#x27;keyup&#x27;, hienThiBang);
+// Xóa (dùng event delegation vì dòng tạo động)
+$(&#x27;#tbody&#x27;).on(&#x27;click&#x27;, &#x27;.xoa&#x27;, function () {
+  const i = $(this).data(&#x27;i&#x27;);
+  danhSach.splice(i, 1);
+  hienThiBang();
+});</code></pre>
+    <h3>Yêu cầu 3 — React (type="text/babel")</h3>
+    <pre><code>// ===== YÊU CẦU 3: React =====
+const { useState, useEffect } = React;
+
+function TranHoang() {
+  const [hanMuc, setHanMuc] = useState(&#x27;&#x27;);
+  const [ketQua, setKetQua] = useState(null);
+
+  function capNhat() {
+    const hm = parseFloat(hanMuc);
+    if (isNaN(hm) || hm &lt;= 0) {
+      setKetQua({ loi: true, text: &#x27;⚠️ Hạn mức không hợp lệ.&#x27; });
+      return;
+    }
+    const daChi = danhSach.filter(x =&gt; x.loai === &#x27;Chi&#x27;).reduce((s, x) =&gt; s + x.tien, 0);
+    const conLai = hm - daChi;
+    const phanTram = ((daChi / hm) * 100).toFixed(1);
+    setKetQua({ loi: false, daChi, conLai, phanTram, vuot: conLai &lt; 0 });
+  }
+
+  // useEffect cập nhật tiêu đề tab theo trạng thái
+  useEffect(() =&gt; {
+    if (ketQua &amp;&amp; !ketQua.loi) {
+      document.title = ketQua.vuot
+        ? &#x27;Đã vượt hạn mức!&#x27;
+        : &#x27;Còn &#x27; + ketQua.conLai.toLocaleString(&#x27;vi-VN&#x27;) + &#x27;đ&#x27;;
+    }
+  }, [ketQua]);
+
+  return (
+    &lt;div&gt;
+      &lt;div className=&quot;row&quot;&gt;
+        &lt;span className=&quot;lb&quot;&gt;Hạn mức tháng:&lt;/span&gt;
+        &lt;input value={hanMuc} onChange={e =&gt; setHanMuc(e.target.value)} placeholder=&quot;VD: 5000000&quot; /&gt;
+        &lt;button className=&quot;btn b&quot; onClick={capNhat}&gt;Cập nhật&lt;/button&gt;
+      &lt;/div&gt;
+      {ketQua &amp;&amp; (ketQua.loi
+        ? &lt;div className=&quot;result&quot; style={{ background: &#x27;#ffebee&#x27;, borderColor: &#x27;#ef9a9a&#x27;, color: &#x27;#c62828&#x27; }}&gt;{ketQua.text}&lt;/div&gt;
+        : &lt;div className=&quot;result&quot; style={ketQua.vuot ? { background: &#x27;#ffebee&#x27;, borderColor: &#x27;#ef9a9a&#x27;, color: &#x27;#c62828&#x27; } : {}}&gt;
+            Đã chi {ketQua.daChi.toLocaleString(&#x27;vi-VN&#x27;)}đ ({ketQua.phanTram}%) —
+            {ketQua.vuot ? &#x27; Đã vượt hạn mức!&#x27; : &#x27; Còn lại &#x27; + ketQua.conLai.toLocaleString(&#x27;vi-VN&#x27;) + &#x27;đ&#x27;}
+          &lt;/div&gt;
+      )}
+    &lt;/div&gt;
+  );
+}
+ReactDOM.createRoot(document.getElementById(&#x27;reactRoot&#x27;)).render(&lt;TranHoang /&gt;);</code></pre>
+  </div>
+</div>
+
+<script>
+function toggleSol(){
+  var b=document.getElementById('solBox');
+  b.classList.toggle('show');
+  if(b.classList.contains('show')) b.scrollIntoView({behavior:'smooth'});
+}
+function runDemo(){
+  document.getElementById('preview').src='../loigiai/On1B_SoQuyLop.html';
+}
+</script>
+</body>
+</html>

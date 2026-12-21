@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đề ôn – Quản Lý Thu Chi Câu Lạc Bộ</title>
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.4/babel.min.js"></script>
+</head>
+<body class="theme-orange">
+<div class="app">
+  <div class="hd"><h1>💵 QUẢN LÝ THU CHI CÂU LẠC BỘ</h1><p>LỜI GIẢI MẪU – JavaScript, jQuery, React</p></div>
+  <div class="sec">
+    <h2>1. Thêm khoản chi tiêu (JavaScript)</h2>
+    <div class="row"><span class="lb">Tên khoản:</span><input id="ten" placeholder="VD: Ăn trưa"></div>
+    <div class="row"><span class="lb">Số tiền (đ):</span><input id="tien" type="number" placeholder="VD: 45000">
+      <span class="lb">Loại:</span>
+      <select id="loai"><option value="Chi">Chi</option><option value="Thu">Thu</option></select>
+      <button class="btn g" id="btnThem">+ Thêm</button></div>
+    <div id="tb1" class="note" style="background:#fff8e1;border:1px dashed #f0c040;color:#7a5c00"></div>
+  </div>
+  <div class="sec">
+    <h2>2. Danh sách, lọc &amp; thống kê (jQuery)</h2>
+    <div class="row">
+      <button class="btn b" id="locTatCa">Tất cả</button>
+      <button class="btn o" id="locChi">Chỉ Chi</button>
+      <button class="btn g" id="locThu">Chỉ Thu</button>
+      <input id="timKiem" placeholder="🔍 Tìm theo tên..." style="max-width:180px">
+    </div>
+    <table id="bang">
+      <thead><tr><th>Tên khoản</th><th>Số tiền</th><th>Loại</th><th>Xóa</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="sum">
+      <div class="card"><div class="t">Tổng Thu</div><div class="v" id="tongThu" style="color:#2e7d32">0đ</div></div>
+      <div class="card"><div class="t">Tổng Chi</div><div class="v" id="tongChi" style="color:#c62828">0đ</div></div>
+      <div class="card"><div class="t">Số dư</div><div class="v" id="soDu" style="color:#1565c0">0đ</div></div>
+    </div>
+  </div>
+  <div class="sec">
+    <h2>3. Ghi chú ngân sách (React)</h2>
+    <div id="reactRoot"></div>
+  </div>
+</div>
+
+<script>
+// ===== Dữ liệu chung =====
+let danhSach = [];
+let locHienTai = 'Tất cả';
+
+// ===== YÊU CẦU 1: JavaScript thuần =====
+document.getElementById('btnThem').addEventListener('click', function () {
+  const ten = document.getElementById('ten').value.trim();
+  const tien = parseFloat(document.getElementById('tien').value);
+  const loai = document.getElementById('loai').value;
+  const tb1 = document.getElementById('tb1');
+
+  // Kiểm tra dữ liệu hợp lệ
+  if (ten === '' || isNaN(tien) || tien <= 0) {
+    tb1.textContent = '⚠️ Vui lòng nhập dữ liệu hợp lệ (tên không rỗng, số tiền > 0).';
+    return;
+  }
+
+  // Thêm vào mảng
+  danhSach.push({ ten: ten, tien: tien, loai: loai });
+  tb1.textContent = '✅ Đã thêm khoản "' + ten + '".';
+  document.getElementById('ten').value = '';
+  document.getElementById('tien').value = '';
+
+  // Cảnh báo khi tổng Chi vượt 500.000đ
+  const tongChi = danhSach.filter(x => x.loai === 'Chi').reduce((s, x) => s + x.tien, 0);
+  if (tongChi > 500000) {
+    alert('Chi tiêu đã vượt 500.000đ!');
+  }
+
+  hienThiBang();
+});
+
+// ===== YÊU CẦU 2: jQuery =====
+function dinhDang(n) { return n.toLocaleString('vi-VN') + 'đ'; }
+
+function hienThiBang() {
+  const tuKhoa = $('#timKiem').val().toLowerCase();
+  $('#tbody').empty();
+
+  danhSach.forEach(function (gd, i) {
+    // lọc theo loại + từ khóa
+    if (locHienTai !== 'Tất cả' && gd.loai !== locHienTai) return;
+    if (tuKhoa && !gd.ten.toLowerCase().includes(tuKhoa)) return;
+
+    const mau = gd.loai === 'Chi' ? 'background:#ffebee;color:#c62828' : 'background:#e8f5e9;color:#2e7d32';
+    const row = $('<tr>' +
+      '<td>' + gd.ten + '</td>' +
+      '<td>' + dinhDang(gd.tien) + '</td>' +
+      '<td><span class="tag" style="' + mau + '">' + gd.loai + '</span></td>' +
+      '<td><button class="btn r xoa" data-i="' + i + '">🗑️</button></td>' +
+      '</tr>');
+    $('#tbody').append(row);
+  });
+
+  // Tính tổng
+  const tongThu = danhSach.filter(x => x.loai === 'Thu').reduce((s, x) => s + x.tien, 0);
+  const tongChi = danhSach.filter(x => x.loai === 'Chi').reduce((s, x) => s + x.tien, 0);
+  $('#tongThu').text(dinhDang(tongThu));
+  $('#tongChi').text(dinhDang(tongChi));
+  $('#soDu').text(dinhDang(tongThu - tongChi));
+}
+
+// Nút lọc
+$('#locTatCa').click(function () { locHienTai = 'Tất cả'; hienThiBang(); });
+$('#locChi').click(function () { locHienTai = 'Chi'; hienThiBang(); });
+$('#locThu').click(function () { locHienTai = 'Thu'; hienThiBang(); });
+// Tìm kiếm
+$('#timKiem').on('keyup', hienThiBang);
+// Xóa (dùng event delegation vì dòng tạo động)
+$('#tbody').on('click', '.xoa', function () {
+  const i = $(this).data('i');
+  danhSach.splice(i, 1);
+  hienThiBang();
+});
+</script>
+
+<script type="text/babel">
+// ===== YÊU CẦU 3: React =====
+const { useState, useEffect } = React;
+
+function TranHoang() {
+  const [hanMuc, setHanMuc] = useState('');
+  const [ketQua, setKetQua] = useState(null);
+
+  function capNhat() {
+    const hm = parseFloat(hanMuc);
+    if (isNaN(hm) || hm <= 0) {
+      setKetQua({ loi: true, text: '⚠️ Hạn mức không hợp lệ.' });
+      return;
+    }
+    const daChi = danhSach.filter(x => x.loai === 'Chi').reduce((s, x) => s + x.tien, 0);
+    const conLai = hm - daChi;
+    const phanTram = ((daChi / hm) * 100).toFixed(1);
+    setKetQua({ loi: false, daChi, conLai, phanTram, vuot: conLai < 0 });
+  }
+
+  // useEffect cập nhật tiêu đề tab theo trạng thái
+  useEffect(() => {
+    if (ketQua && !ketQua.loi) {
+      document.title = ketQua.vuot
+        ? 'Đã vượt hạn mức!'
+        : 'Còn ' + ketQua.conLai.toLocaleString('vi-VN') + 'đ';
+    }
+  }, [ketQua]);
+
+  return (
+    <div>
+      <div className="row">
+        <span className="lb">Hạn mức tháng:</span>
+        <input value={hanMuc} onChange={e => setHanMuc(e.target.value)} placeholder="VD: 5000000" />
+        <button className="btn b" onClick={capNhat}>Cập nhật</button>
+      </div>
+      {ketQua && (ketQua.loi
+        ? <div className="result" style={{ background: '#ffebee', borderColor: '#ef9a9a', color: '#c62828' }}>{ketQua.text}</div>
+        : <div className="result" style={ketQua.vuot ? { background: '#ffebee', borderColor: '#ef9a9a', color: '#c62828' } : {}}>
+            Đã chi {ketQua.daChi.toLocaleString('vi-VN')}đ ({ketQua.phanTram}%) —
+            {ketQua.vuot ? ' Đã vượt hạn mức!' : ' Còn lại ' + ketQua.conLai.toLocaleString('vi-VN') + 'đ'}
+          </div>
+      )}
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('reactRoot')).render(<TranHoang />);
+</script>
+</body>
+</html>
