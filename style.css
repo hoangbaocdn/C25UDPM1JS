@@ -29,4 +29,5 @@ th,td{border:1px solid #e2e8f0;padding:7px 9px;text-align:left}
 .theme-indigo .hd{background:linear-gradient(120deg,#283593,#3949ab)} .theme-indigo .sec h2,.theme-indigo th{color:#283593}.theme-indigo th{background:#e8eaf6}
 .hint{background:#fff8e1;border:1px dashed #f0c040;color:#7a5c00;border-radius:8px;padding:12px;font-size:13px;margin:10px 22px}
 .hint b{color:#b8860b}
+pre code{background:transparent !important;color:inherit !important;padding:0 !important;border-radius:0 !important}
 code{background:#f3f4f6;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:12px}
